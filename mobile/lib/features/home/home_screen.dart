@@ -86,7 +86,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Image.asset('assets/logo.png', height: 220, fit: BoxFit.contain),
+            Image.asset('assets/logo.png', height: 170, fit: BoxFit.contain),
+            const SizedBox(height: 8),
+            Image.asset('assets/ag-tech.png', height: 72, fit: BoxFit.contain),
             const SizedBox(height: 12),
             const Text(
               'This app is Designed and Developed by AHMED GORSE May Almighty Allah reward him generously',
