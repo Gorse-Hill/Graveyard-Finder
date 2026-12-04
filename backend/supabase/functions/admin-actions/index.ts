@@ -1,5 +1,5 @@
 // POST /admin-actions
-// Header: x-admin-secret: <ADMIN_SECRET>. The secret is checked in constant time.
+// Header: x-admin-secret: <ADMIN_SECRET>. The secret is compared by SHA-256 digest.
 // Supports section assignment, report publishing, conflict resolution, and read-only admin lists.
 import { json, readJson, serviceClient } from "../_shared/device_auth.ts";
 import { validateAdminAction } from "../_shared/caretaker_validate.ts";
@@ -16,7 +16,7 @@ Deno.serve(withCors(async (req) => {
 
   const expected = Deno.env.get("ADMIN_SECRET");
   if (!expected) return json({ error: "not_configured", message: "Admin access is not configured." }, 500);
-  if (!sameSecret(req.headers.get("x-admin-secret") ?? "", expected)) {
+  if (!(await sameSecret(req.headers.get("x-admin-secret") ?? "", expected))) {
     return json({ error: "unauthorized", message: "The admin secret is not valid." }, 401);
   }
 
@@ -37,7 +37,7 @@ Deno.serve(withCors(async (req) => {
   if (action.action === "list_reports") {
     const { data, error } = await supabase
       .from("condition_reports")
-      .select("id, condition, note, visit_date, status, graves(name)")
+      .select("id, condition, note, visit_date, status, gps_review, graves(name)")
       .order("created_at", { ascending: false })
       .limit(200);
     if (error) return json({ error: "server_error", message: "Reports could not be loaded." }, 500);
@@ -50,6 +50,7 @@ Deno.serve(withCors(async (req) => {
         note: row.note,
         visit_date: row.visit_date,
         status: row.status,
+        gps_review: row.gps_review,
         grave_name: graveName ?? "Unknown grave",
       };
     });

@@ -58,6 +58,8 @@ for function in device-register sync-batch photo-upload-url photo-confirm family
 done
 # device-link checks the caretaker's signed-in token itself (auth.getUser), so it needs no gateway check.
 # Every function answers browser pre-check requests through _shared/cors.ts, which the web app needs.
+# Allowed web origins: https://gorse-hill.github.io and local dev ports. Add more with the CORS_ORIGINS secret (comma separated).
+# Migration 0011 flags caretaker reports more than 150 m from the grave, with accuracy over 100 m, or without a GPS fix; the admin report list shows the flag as gps_review.
 ```
 
 Enable phone Auth and configure an SMS provider that supports the pilot’s numbers. Confirm that the `grave-photos` bucket remains private. Apply migrations before deploying functions that depend on them, especially `0008_rate_limits.sql`.
