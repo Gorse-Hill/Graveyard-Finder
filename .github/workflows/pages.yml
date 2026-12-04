@@ -34,9 +34,9 @@ jobs:
       - run: npm run build
         env:
           # Public values only. Add them as repository variables to connect the live backend.
-          VITE_SYNC_URL: ${{ vars.VITE_SYNC_URL }}
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SYNC_ANON_KEY: ${{ vars.VITE_SYNC_ANON_KEY }}
+          VITE_SYNC_URL: ${{ vars.VITE_SYNC_URL || 'https://onocmrbbkdxvysyfbhvb.supabase.co/functions/v1' }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://onocmrbbkdxvysyfbhvb.supabase.co' }}
+          VITE_SYNC_ANON_KEY: ${{ vars.VITE_SYNC_ANON_KEY || 'sb_publishable_spo2ydQw9Pq5xlpxEuomKw_8tHBIma6' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
