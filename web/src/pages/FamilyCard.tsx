@@ -68,7 +68,6 @@ export default function FamilyCardPage() {
         <p className="scan-instruction">{t.familyCardHelp}</p>
         <code className="family-url">{url}</code>
       </article>
-      <p className="tv-hint screen-only">{t.showOnTv}</p>
       <div className="card-actions screen-only">
         <Link to={`/g/${grave.qrToken}`} className="button button-primary"><ExternalLink size={22} aria-hidden="true" />{t.openMemorial}</Link>
         <button type="button" className="button button-secondary" onClick={share}><Share2 size={22} aria-hidden="true" />{t.share}</button>

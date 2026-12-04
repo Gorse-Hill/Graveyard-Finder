@@ -11,7 +11,6 @@ export const messages = {
   tvClear: 'Clear',
   iosInstallHint: 'On iPhone, tap Share, then Add to Home Screen, and open the app from there.',
   tvPhoneHint: 'To record a grave or scan a card, use the app on a phone.',
-  showOnTv: 'Show on a TV: open this link in the TV’s web browser.',
   storageWarning: 'Install this app to your home screen so unsynced records stay safe on this phone.',
   findMemorial: 'Find Family Memorial',
   caretakerVisit: 'Caretaker visit',
