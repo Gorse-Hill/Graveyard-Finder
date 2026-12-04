@@ -85,7 +85,7 @@ export default function SaveGravePage() {
           <label className={`photo-picker ${photo ? 'has-photo' : ''}`}>
             {photo ? <img src={photo.previewUrl} alt={t.selectedGraveAlt} /> : <ImagePlus size={44} aria-hidden="true" />}
             <span>{photoBusy ? t.preparingPhoto : photo ? t.changePhoto : t.takePhoto}</span>
-            <input type="file" accept="image/jpeg,image/png" capture="environment" onChange={choosePhoto} disabled={photoBusy} />
+            <input type="file" accept="image/jpeg,image/png" onChange={choosePhoto} disabled={photoBusy} />
           </label>
         </section>
 
