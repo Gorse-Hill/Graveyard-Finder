@@ -1,7 +1,7 @@
-/// Reads the grave token from a scanned QR value such as https://gl.app/g/ABCDEFGHIJKLMNOPQRSTUVWXYZ.
+/// Reads the grave token from a scanned QR value such as https://gorse-hill.github.io/Graveyard-Finder/#/g/ABCDEFGHIJKLMNOPQRSTUVWXYZ (links starting with https://gl.app/g/ are read too).
 /// Returns null when the value is not a Graveyard Locator link.
 String? parseGraveToken(String raw) {
-  final match = RegExp(r'^https://gl\.app/g/([A-Z2-7]{26})/?$').firstMatch(raw.trim());
+  final match = RegExp(r'^https://(?:gl\.app/g/|gorse-hill\.github\.io/Graveyard-Finder/#/g/)([A-Z2-7]{26})/?$').firstMatch(raw.trim());
   return match?.group(1);
 }
 

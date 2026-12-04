@@ -23,7 +23,7 @@ export function randomQrToken(): string {
 }
 
 export function familyUrl(token: string): string {
-  return `https://gl.app/g/${token}`
+  return `https://gorse-hill.github.io/Graveyard-Finder/#/g/${token}`
 }
 
 export function parseQrInput(raw: string): string | null {

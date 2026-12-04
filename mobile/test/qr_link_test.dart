@@ -5,6 +5,7 @@ void main() {
   test('a family card link gives its token', () {
     expect(parseGraveToken('https://gl.app/g/ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
     expect(parseGraveToken(' https://gl.app/g/ABCDEFGHIJKLMNOPQRSTUVWXYZ/ '), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    expect(parseGraveToken('https://gorse-hill.github.io/Graveyard-Finder/#/g/ABCDEFGHIJKLMNOPQRSTUVWXYZ'), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
   });
 
   test('other values give null', () {

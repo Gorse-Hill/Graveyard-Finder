@@ -24,7 +24,7 @@ describe('Family Card tokens and links', () => {
   })
 
   it('uses the required family URL', () => {
-    expect(familyUrl(TOKEN)).toBe(`https://gl.app/g/${TOKEN}`)
+    expect(familyUrl(TOKEN)).toBe(`https://gorse-hill.github.io/Graveyard-Finder/#/g/${TOKEN}`)
   })
 
   it('parses a token, production link, and hash-routed preview link', () => {

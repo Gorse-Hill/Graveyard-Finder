@@ -68,7 +68,7 @@ export const messages = {
   invalidQr: 'That is not a Graveyard Finder Family Card. Try again.',
   cameraError: 'The camera could not start. You can paste the Family Card link instead.',
   pasteLink: 'Or paste a Family Card link',
-  linkPlaceholder: 'https://gl.app/g/…',
+  linkPlaceholder: 'https://gorse-hill.github.io/Graveyard-Finder/#/g/…',
   openLink: 'Open memorial',
   memorial: 'Family memorial',
   directions: 'Directions to this grave',

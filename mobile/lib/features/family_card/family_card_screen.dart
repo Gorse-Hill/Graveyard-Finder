@@ -10,7 +10,7 @@ class FamilyCardScreen extends StatelessWidget {
 
   const FamilyCardScreen({super.key, required this.grave});
 
-  String get _link => 'https://gl.app/g/${grave.token}';
+  String get _link => 'https://gorse-hill.github.io/Graveyard-Finder/#/g/${grave.token}';
 
   @override
   Widget build(BuildContext context) {
