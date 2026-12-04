@@ -4,8 +4,9 @@
 // Body: { "device_id": "<uuid>" }. Links the caretaker's account to this device.
 import { deviceTokenMatches, json, readJson, serviceClient } from "../_shared/device_auth.ts";
 import { validateDeviceLink } from "../_shared/caretaker_validate.ts";
+import { withCors } from "../_shared/cors.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const body = await readJson(req);
@@ -42,4 +43,4 @@ Deno.serve(async (req) => {
   if (result.result === "applied") return json({ status: "linked" }, 200);
   if (result.reason === "already_linked_other_user") return json({ error: result.reason }, 409);
   return json({ error: result.reason ?? "rejected" }, 403);
-});
+}));

@@ -5,8 +5,9 @@ import { json, readJson, serviceClient } from "../_shared/device_auth.ts";
 import { validateAdminAction } from "../_shared/caretaker_validate.ts";
 import { sameSecret } from "../_shared/admin_auth.ts";
 import { enforceRateLimit } from "../_shared/rate_limit.ts";
+import { withCors } from "../_shared/cors.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed", message: "Use POST." }, 405);
 
   // Slows guessing of the admin secret. Checked before the secret itself.
@@ -105,4 +106,4 @@ Deno.serve(async (req) => {
   const result = data as { result: string; reason?: string };
   if (result.result === "applied") return json({ action: action.action, ...result }, 200);
   return json({ error: result.reason ?? "rejected", message: "The admin action was rejected." }, 404);
-});
+}));

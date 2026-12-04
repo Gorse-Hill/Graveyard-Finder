@@ -4,8 +4,9 @@
 // 422 means the bytes do not match what was declared. The app marks that photo rejected.
 import { deviceTokenMatches, json, readJson, serviceClient, sha256Hex } from "../_shared/device_auth.ts";
 import { validatePhotoConfirm } from "../_shared/photo_validate.ts";
+import { withCors } from "../_shared/cors.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const body = await readJson(req);
@@ -55,4 +56,4 @@ Deno.serve(async (req) => {
   }
 
   return json({ photo_id: r.photo_id, status: "ready" }, 200);
-});
+}));

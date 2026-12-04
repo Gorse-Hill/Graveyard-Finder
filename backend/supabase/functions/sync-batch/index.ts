@@ -6,6 +6,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { MAX_BODY_BYTES, validateBatch } from "../_shared/validate.ts";
 import { enforceRateLimit } from "../_shared/rate_limit.ts";
+import { withCors } from "../_shared/cors.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -25,7 +26,7 @@ async function sha256Hex(text: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const raw = await req.text();
@@ -71,4 +72,4 @@ Deno.serve(async (req) => {
   }
 
   return json(data, 200);
-});
+}));

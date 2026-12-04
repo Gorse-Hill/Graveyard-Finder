@@ -5,10 +5,11 @@
 import { json, serviceClient } from "../_shared/device_auth.ts";
 import { validateFamilyToken } from "../_shared/caretaker_validate.ts";
 import { enforceRateLimit } from "../_shared/rate_limit.ts";
+import { withCors } from "../_shared/cors.ts";
 
 const LINK_SECONDS = 3600;
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 
   const checked = validateFamilyToken(new URL(req.url).searchParams.get("token"));
@@ -64,4 +65,4 @@ Deno.serve(async (req) => {
     photos: photoList,
     reports: reports ?? [],
   }, 200);
-});
+}));

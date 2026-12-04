@@ -4,8 +4,9 @@
 // 409 grave_not_found means the grave is not on the server yet. The app retries later.
 import { deviceTokenMatches, json, readJson, serviceClient } from "../_shared/device_auth.ts";
 import { validatePhotoRequest } from "../_shared/photo_validate.ts";
+import { withCors } from "../_shared/cors.ts";
 
-Deno.serve(async (req) => {
+Deno.serve(withCors(async (req) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
   const body = await readJson(req);
@@ -59,4 +60,4 @@ Deno.serve(async (req) => {
     upload_url: signed.signedUrl,
     content_type: r.content_type,
   }, 200);
-});
+}));
