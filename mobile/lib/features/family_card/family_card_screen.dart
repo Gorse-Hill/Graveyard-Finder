@@ -12,25 +12,50 @@ class FamilyCardScreen extends StatelessWidget {
 
   String get _link => 'https://gorse-hill.github.io/Graveyard-Finder/#/g/${grave.token}';
 
+  Widget _guide(BuildContext context, String title, List<String> steps, String note) {
+    final theme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: theme.titleMedium),
+        const SizedBox(height: 8),
+        for (var i = 0; i < steps.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text('${i + 1}. ${steps[i]}'),
+          ),
+        const SizedBox(height: 4),
+        Text(note, style: theme.bodySmall),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('${grave.name} - ${Strings.familyCard}')),
       body: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                grave.name,
-                style: Theme.of(context).textTheme.titleLarge,
-                textAlign: TextAlign.center,
+              Center(
+                child: Text(
+                  grave.name,
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
               ),
               const SizedBox(height: 24),
-              QrImageView(data: _link, size: 260),
+              Center(child: QrImageView(data: _link, size: 260)),
               const SizedBox(height: 16),
               SelectableText(_link, style: const TextStyle(fontSize: 16)),
+              const SizedBox(height: 24),
+              _guide(context, FamilyGuideText.titleSo, FamilyGuideText.stepsSo, FamilyGuideText.noteSo),
+              const SizedBox(height: 20),
+              _guide(context, FamilyGuideText.titleEn, FamilyGuideText.stepsEn, FamilyGuideText.noteEn),
             ],
           ),
         ),

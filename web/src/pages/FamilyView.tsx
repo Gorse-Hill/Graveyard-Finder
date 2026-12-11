@@ -5,6 +5,7 @@ import PageHeader, { Notice } from '../components/PageHeader'
 import { cachedFamily, cachePhotoById, fetchFamily } from '../lib/api'
 import { getGraveByToken, getLocalPhoto } from '../lib/db'
 import { isTvBrowser } from '../lib/device'
+import FamilyGuide from '../components/FamilyGuide'
 import { conditionLabel, directionsUrl, locationInWords } from '../lib/domain'
 import type { FamilyResponse } from '../types'
 import { t } from '../lib/strings'
@@ -107,6 +108,7 @@ export default function FamilyViewPage() {
           {!tv && <a className="button button-primary directions-button" href={directionsUrl(family.coordinates.lat, family.coordinates.lng)} target="_blank" rel="noreferrer">
             <Navigation size={24} aria-hidden="true" />{t.directions}
           </a>}
+          {!tv && <FamilyGuide className="memorial-guide" />}
           <p className="coordinates">GPS {family.coordinates.lat.toFixed(6)}, {family.coordinates.lng.toFixed(6)}</p>
           <section className="report-history" aria-labelledby="report-history-title">
             <h2 id="report-history-title">{t.visitReports}</h2>

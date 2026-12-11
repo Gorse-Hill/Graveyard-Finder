@@ -371,6 +371,13 @@ textarea.text-input { min-height: 120px; resize: vertical; }
 .qr-wrap svg { width: min(256px, 100%); height: auto; }
 .scan-instruction { max-width: 40ch; margin: 0 auto 16px; color: var(--gf-muted); font-size: 14px; }
 .family-url { display: block; overflow-wrap: anywhere; color: var(--gf-navy-900); font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; }
+.family-card-back { max-width: 570px; margin: 16px auto 0; padding: 24px; border: 1px solid var(--border); border-radius: 4px 20px 20px 20px; background: var(--surface); }
+.family-card-back .card-brand { margin-bottom: 18px; }
+.family-guide { display: grid; gap: 20px; text-align: left; }
+.family-guide h2 { margin: 0 0 8px; font-size: 18px; }
+.family-guide ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; }
+.family-guide-note { margin: 10px 0 0; color: var(--gf-muted); font-size: 13px; }
+.memorial-guide { margin: 24px 0; padding: 18px; background: var(--gf-cream-200); border-radius: 12px; }
 .card-actions { max-width: 570px; margin: 24px auto 0; display: grid; gap: 12px; }
 
 .scanner-block { margin-bottom: 24px; }
@@ -537,6 +544,11 @@ textarea.text-input { min-height: 120px; resize: vertical; }
   .topbar, .connection-banner, .app-footer, .screen-only { display: none !important; }
   .page-container { width: 100%; max-width: none; padding: 0; }
   .family-card-print { max-width: none; border: 0; padding: 0; }
+  .family-card-back { max-width: none; border: 0; padding: 0; margin: 0; break-before: page; }
+  .family-guide { gap: 10mm; }
+  .family-guide h2 { font-size: 13pt; }
+  .family-guide ol { font-size: 10.5pt; }
+  .family-guide-note { font-size: 9.5pt; }
   .family-card-print h1 { font-size: 38pt; }
   .qr-wrap svg { width: 72mm; height: 72mm; }
 }

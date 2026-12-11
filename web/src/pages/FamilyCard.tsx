@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router'
 import { QRCodeSVG } from 'qrcode.react'
 import { Check, Copy, ExternalLink, Printer, Share2 } from 'lucide-react'
 import PageHeader, { Notice } from '../components/PageHeader'
+import FamilyGuide from '../components/FamilyGuide'
 import { getGrave } from '../lib/db'
 import { familyUrl, locationInWords } from '../lib/domain'
 import type { Grave } from '../types'
@@ -67,6 +68,10 @@ export default function FamilyCardPage() {
         </div>
         <p className="scan-instruction">{t.familyCardHelp}</p>
         <code className="family-url">{url}</code>
+      </article>
+      <article className="family-card-back" aria-label="Back of the Family Card">
+        <div className="card-brand"><span className="wordmark-mark" aria-hidden="true">GF</span><span>{t.appName}</span></div>
+        <FamilyGuide />
       </article>
       <div className="card-actions screen-only">
         <Link to={`/g/${grave.qrToken}`} className="button button-primary"><ExternalLink size={22} aria-hidden="true" />{t.openMemorial}</Link>
